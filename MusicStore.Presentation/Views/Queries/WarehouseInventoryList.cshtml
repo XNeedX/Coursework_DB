@@ -1,0 +1,33 @@
+@model IEnumerable<MusicStore.Presentation.Controllers.WarehouseInventoryVm>
+@{
+    Layout = null;
+}
+
+<h1>@ViewBag.QueryTitle</h1>
+<p class="text-muted mb-4">@ViewBag.QueryDescription</p>
+
+<div class="table-container">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID Склада</th>
+                <th>Склад</th>
+                <th>Адрес</th>
+                <th>Уникальных товаров</th>
+                <th>Общее кол-во единиц</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Warehouse.WarehouseId</td>
+                    <td>@item.Warehouse.Name</td>
+                    <td>@item.Warehouse.Address</td>
+                    <td>@item.UniqueProducts</td>
+                    <td class="fw-bold">@item.TotalItems</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

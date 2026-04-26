@@ -1,0 +1,47 @@
+@model IEnumerable<MusicStore.Domain.Models.Sale>
+
+@{
+    ViewData["Title"] = "Журнал продаж";
+    if (ViewContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+    {
+        Layout = null;
+    }
+}
+
+<h1>Журнал продаж</h1>
+<a asp-action="Create" class="btn btn-primary mb-3">Оформить покупку</a>
+
+<div class="table-container">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID Чека</th>
+                <th>Дата</th>
+                <th>Кассир</th>
+                <th>Клиент</th>
+                <th>Товары</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.SaleId</td>
+                    <td>@item.SaleDate.ToString("g")</td>
+                    <td>@item.Employee?.FullName</td>
+                    <td>@(item.Customer?.FullName ?? "Гость")</td>
+                    <td>
+                        <ul class="list-unstyled mb-0" style="font-size: 0.85rem;">
+                            @foreach (var detail in item.SaleDetails)
+                            {
+                                <li>@detail.Product?.Name x @detail.Quantity</li>
+                            }
+                        </ul>
+                    </td>
+                    <td class="fw-bold text-success">@item.SaleDetails.Sum(sd => sd.FinalPrice * sd.Quantity).ToString("N2") ₽</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

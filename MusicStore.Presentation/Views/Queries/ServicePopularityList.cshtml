@@ -1,0 +1,33 @@
+@model IEnumerable<MusicStore.Presentation.Controllers.ServicePopularityVm>
+@{
+    Layout = null;
+}
+
+<h1>@ViewBag.QueryTitle</h1>
+<p class="text-muted mb-4">@ViewBag.QueryDescription</p>
+
+<div class="table-container">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID Услуги</th>
+                <th>Наименование услуги</th>
+                <th>Описание</th>
+                <th>Базовая цена (руб.)</th>
+                <th>Кол-во оказаний</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Service.ServiceId</td>
+                    <td>@item.Service.ServiceName</td>
+                    <td><small class="text-muted">@item.Service.Description</small></td>
+                    <td>@item.Service.StandardPrice.ToString("N2")</td>
+                    <td class="fw-bold text-info">@item.TimesUsed</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

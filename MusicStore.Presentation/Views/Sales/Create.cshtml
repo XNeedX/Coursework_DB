@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Касса";
+    Layout = null;
+}
+
+<h4>Оформление продажи</h4>
+<hr />
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">@Html.ValidationSummary(false)</div>
+}
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Кассир</label>
+        <select name="employeeId" class="form-select" asp-items="ViewBag.Employees" required><option value="">-- Кто пробивает чек? --</option></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Покупатель (если есть карта)</label>
+        <select name="customerId" class="form-select" asp-items="ViewBag.Customers"><option value="">-- Обычный покупатель --</option></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Товар</label>
+        <select name="productId" class="form-select" asp-items="ViewBag.Products" required><option value="">-- Выберите товар --</option></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Количество</label>
+        <input type="number" name="quantity" class="form-control" value="1" min="1" required />
+    </div>
+    <button type="submit" class="btn btn-success">Пробить чек</button>
+    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+</form>

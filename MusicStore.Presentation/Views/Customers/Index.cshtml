@@ -1,0 +1,73 @@
+@model IEnumerable<MusicStore.Domain.Models.Customer>
+
+@{
+    ViewData["Title"] = "Клиенты";
+    if (ViewContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+    {
+        Layout = null;
+    }
+}
+
+<h1>База клиентов</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Зарегистрировать клиента</a>
+</p>
+
+<div class="table-container">
+<table class="table table-striped table-hover mt-0">
+    <thead>
+        <tr>
+            <th>ФИО</th>
+            <th>Телефон</th>
+            <th>Email</th>
+            <th>Уровень лояльности</th>
+            <th>Скидка</th>
+            <th>Назначить</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.Phone</td>
+                <td>@item.Email</td>
+                <td>@(item.Tier?.TierName ?? "Базовый")</td>
+                <td>
+                    @{
+                        var rawDiscount = item.Tier?.DiscountPercentage ?? 0m;
+                        var normalizedDiscount = rawDiscount <= 1m ? rawDiscount * 100m : rawDiscount;
+                    }
+                    <span class="badge bg-success">@normalizedDiscount.ToString("0.##")%</span>
+                </td>
+                <td>
+                    <form asp-action="UpdateTier" method="post" class="tier-assign-form">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.CustomerId" />
+                        <select name="tierId" class="form-select form-select-sm">
+                            <option value="">Базовый</option>
+                            @foreach (var tier in (IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.Tiers)
+                            {
+                                if (item.TierId?.ToString() == tier.Value)
+                                {
+                                    <option value="@tier.Value" selected>@tier.Text</option>
+                                }
+                                else
+                                {
+                                    <option value="@tier.Value">@tier.Text</option>
+                                }
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-outline-info tier-assign-btn">OK</button>
+                    </form>
+                </td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@item.CustomerId" class="btn btn-sm btn-danger" data-confirm="Удалить карточку клиента?">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>

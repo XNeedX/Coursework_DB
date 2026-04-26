@@ -1,0 +1,35 @@
+@model IEnumerable<MusicStore.Domain.Models.Delivery>
+@{
+    Layout = null;
+}
+
+<h1>@ViewBag.QueryTitle</h1>
+<p class="text-muted mb-4">@ViewBag.QueryDescription</p>
+
+<div class="table-container">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID Поставки</th>
+                <th>Дата</th>
+                <th>Поставщик</th>
+                <th>Контакт</th>
+                <th>Кол-во товаров</th>
+                <th>Сумма закупки (руб.)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.DeliveryId</td>
+                    <td>@item.DeliveryDate.ToString("d")</td>
+                    <td>@(item.Supplier?.CompanyName ?? "—")</td>
+                    <td><small>@item.Supplier?.ContactPhone<br />@item.Supplier?.Email</small></td>
+                    <td>@item.DeliveryDetails.Sum(dd => dd.Quantity)</td>
+                    <td class="fw-bold">@item.DeliveryDetails.Sum(dd => dd.PurchasePrice * dd.Quantity).ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

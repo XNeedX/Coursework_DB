@@ -1,0 +1,70 @@
+@model IEnumerable<MusicStore.Domain.Models.RepairRequest>
+@{
+    ViewData["Title"] = "Мастерская";
+    if (ViewContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+    {
+        Layout = null;
+    }
+}
+
+<h1>Журнал ремонтов</h1>
+<a asp-action="Create" class="btn btn-primary mb-3">Принять в ремонт</a>
+
+<div class="table-container">
+<table class="table">
+    <thead>
+        <tr>
+            <th>№ Заявки</th>
+            <th>Дата приёма</th>
+            <th>Описание проблемы</th>
+            <th>Дата выдачи</th>
+            <th>Проделанная работа</th>
+            <th>Клиент</th>
+            <th>Мастер</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.RequestId</td>
+                <td>@item.ReceptionDate.ToShortDateString()</td>
+                <td>@item.IssueDescription</td>
+                <td>
+                    @if (item.IssueDate.HasValue)
+                    {
+                        @item.IssueDate.Value.ToShortDateString()
+                    }
+                    else
+                    {
+                        <span class="badge-status in-progress">В работе</span>
+                    }
+                </td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.RepairNotes))
+                    {
+                        @item.RepairNotes
+                    }
+                    else if (item.IssueDate.HasValue)
+                    {
+                        <span class="text-muted"><i>Описание не заполнено</i></span>
+                    }
+                </td>
+                <td>@item.Customer?.FullName</td>
+                <td>@item.Employee?.FullName</td>
+                <td>
+                    @if (item.IssueDate == null)
+                    {
+                        <a asp-action="Close" asp-route-id="@item.RequestId" class="btn btn-sm btn-success">Завершить</a>
+                    }
+                    else
+                    {
+                        <span class="badge-status completed">Готово</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>

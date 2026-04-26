@@ -1,0 +1,25 @@
+@model IEnumerable<MusicStore.Domain.Models.Position>
+@{
+    ViewData["Title"] = "Должности";
+    if (ViewContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest") { Layout = null; }
+}
+
+<h1 class="mb-3">Должности</h1>
+<form asp-action="Create" method="post" class="row g-2 mb-4">
+    @Html.AntiForgeryToken()
+    <div class="col-md-5"><input name="Title" class="form-control" placeholder="Название должности" required /></div>
+    <div class="col-md-3"><input name="BaseSalary" class="form-control" type="number" step="0.01" placeholder="Оклад" required /></div>
+    <div class="col-md-4"><button type="submit" class="btn btn-primary">Добавить</button></div>
+</form>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Должность</th><th>Оклад</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.PositionId</td><td>@item.Title</td><td>@item.BaseSalary</td>
+            <td class="text-end"><a asp-action="Delete" asp-route-id="@item.PositionId" class="btn btn-sm btn-outline-danger" data-confirm="Удалить должность?">Удалить</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

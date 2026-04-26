@@ -1,0 +1,42 @@
+@model IEnumerable<MusicStore.Domain.Models.Delivery>
+@{
+    ViewData["Title"] = "Поставки";
+    if (ViewContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+    {
+        Layout = null;
+    }
+}
+
+<h1 class="mb-3">Поставки</h1>
+
+<form asp-action="Create" method="post" class="row g-2 mb-4">
+    @Html.AntiForgeryToken()
+    <div class="col-md-4">
+        <select name="SupplierId" class="form-select" asp-items="ViewBag.Suppliers" required>
+            <option value="">-- Поставщик --</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input type="datetime-local" name="DeliveryDate" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">Добавить поставку</button>
+    </div>
+</form>
+
+<div class="table-container shadow-sm">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>ID</th><th>Дата</th><th>Поставщик</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DeliveryId</td>
+                <td>@item.DeliveryDate</td>
+                <td>@item.Supplier?.CompanyName</td>
+                <td class="text-end"><a asp-action="Delete" asp-route-id="@item.DeliveryId" class="btn btn-sm btn-outline-danger" data-confirm="Удалить поставку?">Удалить</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

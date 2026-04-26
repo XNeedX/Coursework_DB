@@ -1,0 +1,30 @@
+@model IEnumerable<MusicStore.Domain.Models.Inventory>
+@{
+    ViewData["Title"] = "Остатки";
+    if (ViewContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest") { Layout = null; }
+}
+
+<h1 class="mb-3">Остатки на складах</h1>
+<form asp-action="Create" method="post" class="row g-2 mb-4">
+    @Html.AntiForgeryToken()
+    <div class="col-md-4">
+        <select name="ProductId" class="form-select" asp-items="ViewBag.Products" required><option value="">-- Товар --</option></select>
+    </div>
+    <div class="col-md-4">
+        <select name="WarehouseId" class="form-select" asp-items="ViewBag.Warehouses" required><option value="">-- Склад --</option></select>
+    </div>
+    <div class="col-md-2"><input name="Quantity" class="form-control" type="number" min="0" placeholder="Кол-во" required /></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-primary">Добавить</button></div>
+</form>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Товар</th><th>Склад</th><th>Кол-во</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.InventoryId</td><td>@item.Product?.Name</td><td>@item.Warehouse?.Name</td><td>@item.Quantity</td>
+            <td class="text-end"><a asp-action="Delete" asp-route-id="@item.InventoryId" class="btn btn-sm btn-outline-danger" data-confirm="Удалить запись остатка?">Удалить</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

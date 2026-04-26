@@ -1,0 +1,33 @@
+@model IEnumerable<MusicStore.Presentation.Controllers.EmployeePerformanceVm>
+@{
+    Layout = null;
+}
+
+<h1>@ViewBag.QueryTitle</h1>
+<p class="text-muted mb-4">@ViewBag.QueryDescription</p>
+
+<div class="table-container">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ФИО Сотрудника</th>
+                <th>Должность</th>
+                <th>Кол-во продаж</th>
+                <th>Общая сумма продаж (руб.)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Employee.EmployeeId</td>
+                    <td>@item.Employee.FullName</td>
+                    <td>@(item.Employee.Position?.Title ?? "—")</td>
+                    <td>@item.SalesCount</td>
+                    <td class="fw-bold text-primary">@item.TotalSalesAmount.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

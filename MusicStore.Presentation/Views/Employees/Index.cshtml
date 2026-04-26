@@ -1,0 +1,41 @@
+@model IEnumerable<MusicStore.Domain.Models.Employee>
+
+@{
+    ViewData["Title"] = "Сотрудники";
+    if (ViewContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+    {
+        Layout = null;
+    }
+}
+
+<h1>Персонал магазина</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Нанять сотрудника</a>
+</p>
+
+<div class="table-container">
+<table class="table table-striped table-hover mt-0">
+    <thead>
+        <tr>
+            <th>ФИО</th>
+            <th>Телефон</th>
+            <th>Паспортные данные</th>
+            <th>Должность</th>
+            <th>Зарплата</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.Phone</td>
+                <td>@item.PassportData</td>
+                <td>@(item.Position?.Title ?? "Не указана")</td>
+                <td>@item.Position?.BaseSalary.ToString("N0") ₽</td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>

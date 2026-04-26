@@ -1,0 +1,27 @@
+@model IEnumerable<MusicStore.Domain.Models.Supplier>
+@{
+    ViewData["Title"] = "Поставщики";
+    if (ViewContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest") { Layout = null; }
+}
+
+<h1 class="mb-3">Поставщики</h1>
+<form asp-action="Create" method="post" class="row g-2 mb-4">
+    @Html.AntiForgeryToken()
+    <div class="col-md-3"><input name="CompanyName" class="form-control" placeholder="Компания" required /></div>
+    <div class="col-md-2"><input name="ContactPhone" class="form-control" placeholder="Телефон" /></div>
+    <div class="col-md-3"><input name="Email" class="form-control" placeholder="Email" /></div>
+    <div class="col-md-2"><input name="Requisites" class="form-control" placeholder="Реквизиты" /></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-primary">Добавить</button></div>
+</form>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Компания</th><th>Телефон</th><th>Email</th><th>Реквизиты</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.SupplierId</td><td>@item.CompanyName</td><td>@item.ContactPhone</td><td>@item.Email</td><td>@item.Requisites</td>
+            <td class="text-end"><a asp-action="Delete" asp-route-id="@item.SupplierId" class="btn btn-sm btn-outline-danger" data-confirm="Удалить поставщика?">Удалить</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

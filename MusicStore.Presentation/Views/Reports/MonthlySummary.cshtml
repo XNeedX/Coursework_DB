@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Результат отчёта";
+    if (ViewContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+    {
+        Layout = null;
+    }
+}
+
+<h1>Результат генерации</h1>
+<div class="alert alert-info mt-4" style="white-space: pre-wrap; font-size: 1.1rem;">
+    @ViewBag.Report
+</div>
+<a href="/Reports" class="btn btn-secondary mt-3" onclick="event.preventDefault(); navigateTo('/Reports')">Сформировать другой</a>

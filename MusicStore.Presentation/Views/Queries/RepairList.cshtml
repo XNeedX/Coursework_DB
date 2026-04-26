@@ -1,0 +1,46 @@
+@model IEnumerable<MusicStore.Domain.Models.RepairRequest>
+@{
+    Layout = null;
+}
+
+<h1>@ViewBag.QueryTitle</h1>
+<p class="text-muted mb-4">@ViewBag.QueryDescription</p>
+
+<div class="table-container">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Дата приема</th>
+                <th>Клиент</th>
+                <th>Описание проблемы</th>
+                <th>Мастер</th>
+                <th>Статус</th>
+                <th>Заметки</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.RequestId</td>
+                    <td>@item.ReceptionDate.ToString("g")</td>
+                    <td>@(item.Customer?.FullName ?? "—")</td>
+                    <td>@item.IssueDescription</td>
+                    <td>@(item.Employee?.FullName ?? "—")</td>
+                    <td>
+                        @if (item.IssueDate.HasValue)
+                        {
+                            <span class="badge bg-success">Завершен (@item.IssueDate.Value.ToShortDateString())</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">В работе</span>
+                        }
+                    </td>
+                    <td><small class="text-muted">@(item.RepairNotes ?? "—")</small></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,162 @@
+@model MusicStore.Presentation.Models.Home.HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "Главная";
+    if (ViewContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+    {
+        Layout = null;
+    }
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="mb-4">
+        <div class="dashboard-title mb-2">Панель администратора</div>
+        <p class="dashboard-subtitle mb-0">
+            Ключевые метрики за @Model.Today.ToString("dd.MM.yyyy") и быстрый переход к управлению магазином.
+        </p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <article class="glass-card kpi-card h-100">
+                <div class="kpi-label">Продажи за день</div>
+                <div class="kpi-value">@Model.SalesTodayCount</div>
+                <div class="kpi-meta">чеков оформлено</div>
+            </article>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <article class="glass-card kpi-card h-100">
+                <div class="kpi-label">Выручка за день</div>
+                <div class="kpi-value">@Model.RevenueToday.ToString("N2") ₽</div>
+                <div class="kpi-meta">по продажам</div>
+            </article>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <article class="glass-card kpi-card h-100">
+                <div class="kpi-label">Новые ремонты</div>
+                <div class="kpi-value">@Model.NewRepairsTodayCount</div>
+                <div class="kpi-meta">принято в работу</div>
+            </article>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <article class="glass-card kpi-card h-100">
+                <div class="kpi-label">Закрытые ремонты</div>
+                <div class="kpi-value">@Model.CompletedRepairsTodayCount</div>
+                <div class="kpi-meta">выдано клиентам</div>
+            </article>
+        </div>
+    </div>
+
+    <div class="dashboard-grid mb-4">
+        <article class="glass-card card-sales">
+            <h3>Продажи и клиенты</h3>
+            <p>Контроль чеков, популярности товаров и активности клиентской базы.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/Sales" class="btn btn-primary btn-sm js-spa-nav">Продажи</a>
+                <a href="/Customers" class="btn btn-outline-secondary btn-sm js-spa-nav">Клиенты</a>
+                <a href="/Queries/TopCustomers" class="btn btn-outline-secondary btn-sm js-spa-nav">Топ клиентов</a>
+            </div>
+        </article>
+
+        <article class="glass-card card-repairs">
+            <h3>Мастерская</h3>
+            <p>Управление заявками, услугами ремонта и загрузкой сотрудников.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/Repairs" class="btn btn-warning btn-sm js-spa-nav">Заявки</a>
+                <a href="/RepairServicesCatalog" class="btn btn-outline-secondary btn-sm js-spa-nav">Услуги</a>
+                <a href="/Queries/RecentRepairs" class="btn btn-outline-secondary btn-sm js-spa-nav">Последние ремонты</a>
+            </div>
+        </article>
+
+        <article class="glass-card card-reports">
+            <h3>Склад и отчеты</h3>
+            <p>Оперативный контроль поставок и остатков для стабильной работы магазина.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/Inventories" class="btn btn-outline-secondary btn-sm js-spa-nav">Остатки</a>
+                <a href="/Deliveries" class="btn btn-outline-secondary btn-sm js-spa-nav">Поставки</a>
+                <a href="/Reports" class="btn btn-success btn-sm js-spa-nav">Отчеты</a>
+            </div>
+        </article>
+    </div>
+
+    <section class="glass-card">
+        <h3 class="section-title mt-0">Сигналы внимания</h3>
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div class="text-muted">
+                Товары с нулевым остатком: <span class="fw-semibold text-warning">@Model.OutOfStockProductsCount</span>
+            </div>
+            <a href="/Queries/OutOfStockProducts" class="btn btn-outline-secondary btn-sm js-spa-nav">
+                Проверить дефицит
+            </a>
+        </div>
+    </section>
+}
+else if (User.IsInRole("Master"))
+{
+    <div class="mb-4">
+        <div class="dashboard-title mb-2">Панель мастера</div>
+        <p class="dashboard-subtitle mb-0">
+            Управляйте мастерской с главного экрана: прием, ведение и закрытие заявок.
+        </p>
+    </div>
+
+    <div class="dashboard-grid mb-4">
+        <article class="glass-card card-repairs">
+            <h3>Управление заявками</h3>
+            <p>Полный цикл работ по ремонту с быстрыми переходами к ключевым действиям.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/Repairs/Create" class="btn btn-warning btn-sm js-spa-nav">Принять устройство</a>
+                <a href="/Repairs" class="btn btn-outline-secondary btn-sm js-spa-nav">Все заявки</a>
+                <a href="/Queries/RecentRepairs" class="btn btn-outline-secondary btn-sm js-spa-nav">Последние ремонты</a>
+            </div>
+        </article>
+
+        <article class="glass-card card-sales">
+            <h3>Сервисные услуги</h3>
+            <p>Актуализируйте каталог услуг для корректного расчета стоимости работ.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/RepairServicesCatalog" class="btn btn-primary btn-sm js-spa-nav">Каталог услуг</a>
+            </div>
+        </article>
+    </div>
+
+    <section class="glass-card">
+        <h3 class="section-title mt-0">Рекомендуемый порядок работы</h3>
+        <ol class="mb-0 ps-3">
+            <li class="mb-2">Принять новое устройство и заполнить описание проблемы.</li>
+            <li class="mb-2">Назначить услуги/материалы и контролировать сроки выполнения.</li>
+            <li>После завершения закрыть заявку и передать устройство клиенту.</li>
+        </ol>
+    </section>
+}
+else
+{
+    <div class="welcome-hero glass-card mb-4">
+        <h1 class="mb-2">Добро пожаловать в MusicStore</h1>
+        <p class="dashboard-subtitle mb-3">
+            Магазин музыкальных инструментов, аксессуаров и сервисного обслуживания.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="/Products" class="btn btn-primary btn-sm js-spa-nav">Каталог товаров</a>
+            <a href="/Auth/Login" class="btn btn-outline-secondary btn-sm">Войти в систему</a>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <article class="glass-card card-sales">
+            <h3>Что есть в магазине</h3>
+            <p>Гитары, клавишные, ударные, студийное оборудование и сопутствующие аксессуары.</p>
+        </article>
+
+        <article class="glass-card card-repairs">
+            <h3>Сервисная мастерская</h3>
+            <p>Диагностика, настройка, профилактика и ремонт музыкального оборудования.</p>
+        </article>
+
+        <article class="glass-card card-reports">
+            <h3>Программа лояльности</h3>
+            <p>Накопительные уровни скидок и персональные предложения для постоянных клиентов.</p>
+        </article>
+    </div>
+}

@@ -1,0 +1,24 @@
+@model MusicStore.Domain.Models.Brand
+
+@{
+    ViewData["Title"] = "Добавить бренд";
+    Layout = null;
+}
+
+<h4>Создание нового бренда</h4>
+<hr />
+
+<form asp-action="Create" method="post">
+    <div class="form-group mb-3">
+        <label asp-for="Name" class="control-label">Название</label>
+        <input asp-for="Name" class="form-control" placeholder="Например: Fender" required />
+    </div>
+    <div class="form-group mb-3">
+        <label asp-for="Country" class="control-label">Страна</label>
+        <input asp-for="Country" class="form-control" placeholder="Например: США" />
+    </div>
+    <div class="form-group">
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>

@@ -1,0 +1,25 @@
+@model MusicStore.Domain.Models.RepairRequest
+@{
+    ViewData["Title"] = "Прием в ремонт";
+    Layout = null;
+}
+
+<h4>Оформление заявки на ремонт</h4>
+<hr />
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Клиент</label>
+        <select asp-for="CustomerId" class="form-select" asp-items="ViewBag.Customers" required><option value="">-- Выберите клиента --</option></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Мастер</label>
+        <select asp-for="EmployeeId" class="form-select" asp-items="ViewBag.Employees" required><option value="">-- Выберите мастера --</option></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Описание поломки</label>
+        <textarea asp-for="IssueDescription" class="form-control" rows="4" required></textarea>
+        <span asp-validation-for="IssueDescription" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-warning">Принять инструмент</button>
+    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+</form>

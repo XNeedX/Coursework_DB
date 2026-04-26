@@ -1,0 +1,137 @@
+@using System.Security.Claims
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MusicStore — Панель управления</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+@{
+    var currentRole = User.FindFirstValue(ClaimTypes.Role) ?? "Guest";
+    var roleClass = currentRole.ToLowerInvariant();
+}
+
+    @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        <div class="app-shell">
+            <aside class="app-sidebar">
+                <a class="brand-link js-spa-nav" href="/">
+                    <span>MusicStore Dynamics</span>
+                </a>
+
+                <ul class="navbar-nav sidebar-nav">
+                    <li class="nav-item"><a class="nav-link js-spa-nav active" href="/">Главная</a></li>
+
+                    @if (User.IsInRole("Admin") || User.IsInRole("Cashier"))
+                    {
+                        <li class="nav-group-title">Продажи</li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Sales">Все продажи</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Queries/BestSellingProducts">Хиты продаж</a></li>
+                    }
+
+                    @if (User.IsInRole("Admin") || User.IsInRole("Master"))
+                    {
+                        <li class="nav-group-title">Мастерская</li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Repairs">Заявки на ремонт</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Queries/RecentRepairs">Последние ремонты</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/RepairServicesCatalog">Каталог услуг</a></li>
+                    }
+
+                    <li class="nav-item"><a class="nav-link js-spa-nav" href="/Products">Товары</a></li>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Brands">Бренды</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Categories">Категории</a></li>
+                    }
+                    @if (User.IsInRole("Admin") || User.IsInRole("Cashier"))
+                    {
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Queries/OutOfStockProducts">Нулевой остаток</a></li>
+                    }
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-group-title">Управление</li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Reports">Отчеты</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Employees">Сотрудники</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Queries/EmployeePerformance">Продажи сотрудников</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Queries/RecentDeliveries">Поставки</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Deliveries">Поставки</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/DeliveryDetails">Состав поставок</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/SaleDetails">Состав продаж</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Inventories">Остатки</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Suppliers">Поставщики</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Warehouses">Склады</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Positions">Должности</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/LoyaltyTiers">Уровни лояльности</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/RepairServicesCatalog">Услуги ремонта</a></li>
+                    }
+
+                    @if (User.IsInRole("Admin") || User.IsInRole("Cashier"))
+                    {
+                        <li class="nav-group-title">Клиенты</li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Customers">Клиенты</a></li>
+                        <li class="nav-item"><a class="nav-link js-spa-nav" href="/Queries/TopCustomers">Топ клиентов</a></li>
+                    }
+                </ul>
+            </aside>
+
+            <main class="app-main">
+                <header class="app-header">
+                    <div>
+                        <h1 class="app-title">Панель управления</h1>
+                        <div class="app-subtitle">Роль: <span class="role-badge @roleClass">@currentRole</span></div>
+                    </div>
+                    <div class="header-actions">
+                        <span class="current-user">@User.Identity?.Name</span>
+                        <form asp-controller="Auth" asp-action="Logout" method="post" class="m-0">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-light btn-sm">Выйти</button>
+                        </form>
+                    </div>
+                </header>
+
+                <section class="main-content container-fluid px-2 py-3">
+                    <div id="spa-content">
+                        @RenderBody()
+                    </div>
+                </section>
+            </main>
+        </div>
+    }
+    else
+    {
+        <div id="spa-content">
+            @RenderBody()
+        </div>
+    }
+
+    <!-- Modal for forms -->
+    <div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="formModalLabel">Форма</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body" id="formModalBody">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <environment include="Development">
+        <script src="/_framework/aspnetcore-browser-refresh.js"></script>
+    </environment>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

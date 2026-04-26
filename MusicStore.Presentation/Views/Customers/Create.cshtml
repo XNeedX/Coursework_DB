@@ -1,0 +1,44 @@
+@model MusicStore.Domain.Models.Customer
+
+@{
+    ViewData["Title"] = "Добавление клиента";
+    Layout = null;
+}
+
+<h4>Добавить нового клиента</h4>
+<hr />
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group mb-3">
+        <label asp-for="FullName" class="control-label">ФИО клиента</label>
+        <input asp-for="FullName" class="form-control" placeholder="Иванов Иван Иванович" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Phone" class="control-label">Телефон</label>
+        <input asp-for="Phone" class="form-control" placeholder="+79991234567" />
+        <span asp-validation-for="Phone" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Email" class="control-label">Email (необязательно)</label>
+        <input asp-for="Email" class="form-control" placeholder="example@mail.ru" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="TierId" class="control-label">Уровень лояльности</label>
+        <select asp-for="TierId" class="form-select" asp-items="ViewBag.Tiers">
+            <option value="">-- Без уровня (0%) --</option>
+        </select>
+        <span asp-validation-for="TierId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <input type="submit" value="Сохранить" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
